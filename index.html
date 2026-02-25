@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador do Sistema Solar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <canvas id="solarCanvas"></canvas>
+
+        <!-- Top Info Bar -->
+        <div id="info-bar">
+            <div id="date-display">
+                <span id="current-date">01/01/2026</span>
+                <span id="current-era">d.C.</span>
+            </div>
+            <div id="age-display">
+                Idade do Sistema Solar: <span id="solar-age">~4.6 bilh&otilde;es de anos</span>
+            </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div id="controls">
+            <div class="control-section">
+                <h3>Controle de Tempo</h3>
+                <div class="control-row">
+                    <button id="btn-rewind" title="Retroceder">&#9664;&#9664;</button>
+                    <button id="btn-play" title="Play/Pause">&#9654;</button>
+                    <button id="btn-forward" title="Avan&ccedil;ar">&#9654;&#9654;</button>
+                </div>
+                <div class="control-row">
+                    <label>Velocidade:</label>
+                    <input type="range" id="speed-slider" min="1" max="100" value="10">
+                    <span id="speed-label">10 dias/s</span>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Navegar para Data</h3>
+                <div class="control-row">
+                    <input type="number" id="year-input" value="2026" step="1">
+                    <select id="month-input">
+                        <option value="0">Janeiro</option>
+                        <option value="1">Fevereiro</option>
+                        <option value="2">Mar&ccedil;o</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Maio</option>
+                        <option value="5">Junho</option>
+                        <option value="6">Julho</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Setembro</option>
+                        <option value="9">Outubro</option>
+                        <option value="10">Novembro</option>
+                        <option value="11">Dezembro</option>
+                    </select>
+                    <input type="number" id="day-input" value="1" min="1" max="31">
+                    <button id="btn-goto">Ir</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>&Eacute;pocas Hist&oacute;ricas</h3>
+                <div class="control-row epochs">
+                    <button class="epoch-btn" data-year="-4600000000">Forma&ccedil;&atilde;o (~4.6 bi)</button>
+                    <button class="epoch-btn" data-year="-3800000000">Bombardeio Tardio</button>
+                    <button class="epoch-btn" data-year="-252000000">Permiano</button>
+                    <button class="epoch-btn" data-year="-66000000">Extin&ccedil;&atilde;o Dinos</button>
+                    <button class="epoch-btn" data-year="-3000">Antiguidade</button>
+                    <button class="epoch-btn" data-year="1543">Cop&eacute;rnico</button>
+                    <button class="epoch-btn" data-year="1969">Lua (1969)</button>
+                    <button class="epoch-btn" data-year="2026">Hoje</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Visualiza&ccedil;&atilde;o</h3>
+                <div class="control-row">
+                    <label>Zoom:</label>
+                    <input type="range" id="zoom-slider" min="1" max="200" value="50">
+                </div>
+                <div class="control-row">
+                    <label><input type="checkbox" id="show-orbits" checked> &Oacute;rbitas</label>
+                    <label><input type="checkbox" id="show-labels" checked> Nomes</label>
+                    <label><input type="checkbox" id="show-trails" checked> Rastros</label>
+                    <label><input type="checkbox" id="show-distances"> Dist&acirc;ncias</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Planet Info Tooltip -->
+        <div id="planet-info" class="hidden">
+            <h4 id="planet-name"></h4>
+            <div id="planet-details"></div>
+        </div>
+
+        <!-- Toggle Controls Button -->
+        <button id="toggle-controls" title="Mostrar/Esconder Controles">&#9881;</button>
+
+        <!-- Help -->
+        <button id="help-btn" title="Ajuda">?</button>
+        <div id="help-modal" class="hidden">
+            <div class="modal-content">
+                <h2>Simulador do Sistema Solar</h2>
+                <p>Esta aplica&ccedil;&atilde;o simula as &oacute;rbitas dos planetas do Sistema Solar desde sua forma&ccedil;&atilde;o h&aacute; ~4.6 bilh&otilde;es de anos at&eacute; o futuro distante.</p>
+                <h3>Controles:</h3>
+                <ul>
+                    <li><strong>Scroll do mouse:</strong> Zoom in/out</li>
+                    <li><strong>Arrastar:</strong> Mover a visualiza&ccedil;&atilde;o</li>
+                    <li><strong>Clique em um planeta:</strong> Ver informa&ccedil;&otilde;es</li>
+                    <li><strong>Espa&ccedil;o:</strong> Play/Pause</li>
+                    <li><strong>+ / -:</strong> Aumentar/Diminuir velocidade</li>
+                </ul>
+                <h3>Nota:</h3>
+                <p>As posi&ccedil;&otilde;es planet&aacute;rias s&atilde;o calculadas usando elementos orbitais Keplerianos. Para datas pr&oacute;ximas ao presente, as posi&ccedil;&otilde;es s&atilde;o bastante precisas. Para &eacute;pocas muito distantes (bilh&otilde;es de anos), a simula&ccedil;&atilde;o &eacute; uma aproxima&ccedil;&atilde;o ilustrativa.</p>
+                <button id="close-help">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
